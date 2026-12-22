@@ -59,6 +59,7 @@ const PlaceholderTag = styled.span`
 `;
 
 const MainNavBar = styled.div`
+  position: relative;
   background: #ffffff;
   border-bottom: 1px solid var(--border);
 `;
