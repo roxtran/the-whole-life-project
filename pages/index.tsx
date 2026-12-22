@@ -4,7 +4,7 @@ import ContactSection from "components/home/ContactSection";
 import GetInvolvedSection from "components/home/GetInvolvedSection";
 import HeroSection from "components/home/HeroSection";
 import ImpactAndStoriesSection from "components/home/ImpactAndStoriesSection";
-import InitiativesSection from "components/home/InitiativesSection";
+import ProgramsSection from "components/home/ProgramsSection";
 import LifeJourneySection from "components/home/LifeJourneySection";
 
 export default function Home() {
@@ -17,7 +17,7 @@ export default function Home() {
       <HeroSection />
       <AboutSection />
       <LifeJourneySection />
-      <InitiativesSection />
+      <ProgramsSection />
       <ImpactAndStoriesSection />
       <GetInvolvedSection />
       <ContactSection />

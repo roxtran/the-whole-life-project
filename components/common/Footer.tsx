@@ -15,16 +15,16 @@ export default function Footer() {
             <ColHeading>EXPLORE</ColHeading>
             <LinkList>
               <li>
-                <a href="#about">About</a>
+                <a href="/#about">About</a>
               </li>
               <li>
-                <a href="#life-journey">Life Journey</a>
+                <a href="/#life-journey">Life Journey</a>
               </li>
               <li>
-                <a href="#initiatives">Programs &amp; Initiatives</a>
+                <a href="/#initiatives">Programs &amp; Initiatives</a>
               </li>
               <li>
-                <a href="#get-involved">Get Involved</a>
+                <a href="/#get-involved">Get Involved</a>
               </li>
             </LinkList>
           </FooterCol>

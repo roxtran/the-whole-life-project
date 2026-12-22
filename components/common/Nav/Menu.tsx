@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { useRouter } from "next/router";
 import styled from "styled-components";
 
 interface MenuProps {
@@ -5,30 +7,42 @@ interface MenuProps {
   setOpen: (open: boolean) => void;
 }
 
+const programRoutes = new Set(["/prenatal", "/alzheimers", "/children", "/weddings", "/baby-dedications"]);
+
 const navItems = [
-  { label: "Home", href: "#hero", active: true },
-  { label: "About", href: "#about", active: false },
-  { label: "Life Journey", href: "#life-journey", active: false },
-  { label: "Programs", href: "#initiatives", active: false },
-  { label: "Get Involved", href: "#get-involved", active: false },
-  { label: "Contact", href: "#contact", active: false },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/#about" },
+  { label: "Life Journey", href: "/#life-journey" },
+  { label: "Programs", href: "/#initiatives" },
+  { label: "Get Involved", href: "/#get-involved" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export default function Menu({ open, setOpen }: MenuProps) {
+  const router = useRouter();
+  const isProgramPage = programRoutes.has(router.pathname);
+
   return (
     <Nav aria-label="Main">
       <StyledMenu open={open}>
-        {navItems.map(({ label, href, active }) => (
-          <li key={href}>
-            <NavItemLink href={href} $active={active} onClick={() => setOpen(false)}>
-              {label}
-            </NavItemLink>
-          </li>
-        ))}
+        {navItems.map(({ label, href }) => {
+          const isActive =
+            (label === "Home" && router.pathname === "/") || (label === "Programs" && isProgramPage);
+
+          return (
+            <li key={href}>
+              <Link href={href} passHref legacyBehavior>
+                <NavItemLink $active={isActive} onClick={() => setOpen(false)}>
+                  {label}
+                </NavItemLink>
+              </Link>
+            </li>
+          );
+        })}
         <li>
-          <DonateButton href="#get-involved" onClick={() => setOpen(false)}>
-            Donate
-          </DonateButton>
+          <Link href="/#get-involved" passHref legacyBehavior>
+            <DonateButton onClick={() => setOpen(false)}>Donate</DonateButton>
+          </Link>
         </li>
       </StyledMenu>
     </Nav>

@@ -1,8 +1,14 @@
+import Link from "next/link";
+import paths from "paths";
 import styled from "styled-components";
 
-const alsoOffered = ["Children & Family Programs", "Weddings & Life Events", "Baby Dedications"];
+const alsoOffered = [
+  { label: "Children & Family Programs", href: paths.children },
+  { label: "Weddings & Life Events", href: paths.weddings },
+  { label: "Baby Dedications", href: paths.babyDedications },
+];
 
-export default function InitiativesSection() {
+export default function ProgramsSection() {
   return (
     <InitiativesWrapper id="initiatives">
       <InitiativesInner>
@@ -20,7 +26,9 @@ export default function InitiativesSection() {
               <CardDescription>
                 Support for expectant and new parents. In development; launching in the coming months.
               </CardDescription>
-              <CardLink href="#contact">Learn more →</CardLink>
+              <Link href={paths.prenatal} passHref legacyBehavior>
+                <CardLink>Learn more →</CardLink>
+              </Link>
             </CardBody>
           </ProgramCard>
 
@@ -33,7 +41,9 @@ export default function InitiativesSection() {
                 Education and support for older adults and the families who care for them. In development; launching in
                 the coming months.
               </CardDescription>
-              <CardLink href="#contact">Learn more →</CardLink>
+              <Link href={paths.alzheimers} passHref legacyBehavior>
+                <CardLink>Learn more →</CardLink>
+              </Link>
             </CardBody>
           </ProgramCard>
 
@@ -51,9 +61,9 @@ export default function InitiativesSection() {
           <AlsoLabel>Also offered:</AlsoLabel>
           <AlsoLinks>
             {alsoOffered.map((item) => (
-              <AlsoPill key={item} href="#contact">
-                {item}
-              </AlsoPill>
+              <Link key={item.href} href={item.href} passHref legacyBehavior>
+                <AlsoPill>{item.label}</AlsoPill>
+              </Link>
             ))}
           </AlsoLinks>
         </AlsoOfferedRow>

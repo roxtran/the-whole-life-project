@@ -1,3 +1,5 @@
+import Link from "next/link";
+import paths from "paths";
 import { useState } from "react";
 import styled from "styled-components";
 
@@ -25,8 +27,8 @@ const stages: StageInfo[] = [
     summary: "Children, youth and family support",
     detailDescription: "Support for children, youth and the families raising them.",
     programs: [
-      { label: "Children & Family Programs →", href: "#initiatives" },
-      { label: "Baby Dedications →", href: "#initiatives" },
+      { label: "Children & Family Programs →", href: paths.children },
+      { label: "Baby Dedications →", href: paths.babyDedications },
     ],
   },
   {
@@ -37,8 +39,8 @@ const stages: StageInfo[] = [
     summary: "Young adults, parents, couples and working professionals",
     detailDescription: "Supporting adults, families, marriages, caregivers and community wellness.",
     programs: [
-      { label: "Prenatal Support Program →", href: "#initiatives" },
-      { label: "Weddings & Life Events →", href: "#initiatives" },
+      { label: "Prenatal Support Program →", href: paths.prenatal },
+      { label: "Weddings & Life Events →", href: paths.weddings },
     ],
   },
   {
@@ -48,7 +50,7 @@ const stages: StageInfo[] = [
     ageRange: "55+",
     summary: "Seniors, wellness, caregiver support and community programs",
     detailDescription: "Support for older adults, their wellness, and the people who care for them.",
-    programs: [{ label: "Alzheimer's Education & Seniors Support →", href: "#initiatives" }],
+    programs: [{ label: "Alzheimer's Education & Seniors Support →", href: paths.alzheimers }],
   },
 ];
 
@@ -113,9 +115,9 @@ export default function LifeJourneySection() {
             <ProgramsLabel>AVAILABLE IN THIS SEASON</ProgramsLabel>
             <ProgramPills>
               {activeStage.programs.map((prog) => (
-                <ProgramPill key={prog.label} href={prog.href}>
-                  {prog.label}
-                </ProgramPill>
+                <Link key={prog.label} href={prog.href} passHref legacyBehavior>
+                  <ProgramPill>{prog.label}</ProgramPill>
+                </Link>
               ))}
             </ProgramPills>
           </DetailRight>
